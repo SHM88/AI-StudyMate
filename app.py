@@ -47,8 +47,9 @@ CUSTOM_CSS = """
   --font-ui: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
 }
 
-html, body, [class*="css"]  {
-  font-family: var(--font-ui) !important;
+/* Avoid [class*="css"] — that selector breaks Streamlit emotion layouts. */
+html, body, .stApp, .stMarkdown, p, label, button, input, textarea {
+  font-family: var(--font-ui);
 }
 
 .stApp {
