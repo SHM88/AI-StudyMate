@@ -83,6 +83,14 @@ Use **Check connection** in the sidebar to verify LM Studio. You can still uploa
 3. Those chunks are sent to the local LM Studio model as context.
 4. The model is instructed not to invent answers when the document does not contain them.
 
+## Offline smoke test
+
+```bash
+python scripts/smoke_test.py
+```
+
+Checks PDF empty handling, TF-IDF retrieval, app import, and LM Studio offline messaging (no model required).
+
 ## Limitations
 
 - Scanned / image-only PDFs need OCR (out of scope for this prototype).
