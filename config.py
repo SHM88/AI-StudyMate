@@ -10,7 +10,7 @@ LM_STUDIO_API_KEY = "lm-studio"
 
 # Replace with the exact model ID shown in LM Studio after you load a model.
 # Example: "qwen2.5-3b-instruct" or "qwen2.5-7b-instruct-q4_k_m"
-MODEL_ID = "qwen2.5-3b-instruct"
+MODEL_ID = "qwen/qwen3-4b-2507"
 
 # Generation defaults
 TEMPERATURE = 0.2
