@@ -18,10 +18,12 @@ Inference runs through **LM Studio** on your machine (OpenAI-compatible API). No
 
 ```
 AI-StudyMate/
-  app.py              # Streamlit dashboard
+  app.py              # Streamlit UI (custom CSS + study modes)
   config.py           # LM Studio URL, model ID, chunk settings
   requirements.txt
   README.md
+  .streamlit/
+    config.toml       # Light theme colors (teal / paper / amber)
   modules/
     pdf_reader.py     # Extract + chunk PDF text
     retriever.py      # TF-IDF retrieval

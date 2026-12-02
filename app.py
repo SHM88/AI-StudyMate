@@ -25,6 +25,386 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# Academic-calm palette: deep teal ink, cool paper wash, amber accent.
+# Typography: Fraunces (brand) + Outfit (UI) via Google Fonts.
+CUSTOM_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #0B2E2B;
+  --ink-soft: #1A4540;
+  --paper: #DCE8E3;
+  --paper-deep: #C9DBD4;
+  --paper-bright: #EEF5F2;
+  --accent: #C8963E;
+  --accent-deep: #A67A2E;
+  --accent-soft: rgba(200, 150, 62, 0.18);
+  --muted: #4F6A64;
+  --line: rgba(11, 46, 43, 0.14);
+  --radius: 12px;
+  --font-brand: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-ui: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html, body, [class*="css"]  {
+  font-family: var(--font-ui) !important;
+}
+
+.stApp {
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(200, 150, 62, 0.22), transparent 58%),
+    radial-gradient(900px 480px at 100% 4%, rgba(11, 46, 43, 0.18), transparent 52%),
+    linear-gradient(165deg, var(--paper-bright) 0%, var(--paper) 42%, var(--paper-deep) 100%) !important;
+  color: var(--ink);
+}
+
+.stApp > header {
+  background: transparent;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+  animation: studymate-fade-in 0.55s ease-out both;
+}
+
+@keyframes studymate-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.main .block-container {
+  padding-top: 1.35rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 900px;
+}
+
+/* Brand / headings — Fraunces; mode titles stay quieter than the hero */
+.main h1,
+.studymate-brand,
+[data-testid="stMarkdownContainer"] h1.studymate-brand {
+  font-family: var(--font-brand) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+  line-height: 1.05 !important;
+}
+
+.main h2, .main h3 {
+  font-family: var(--font-ui) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ink-soft) !important;
+}
+
+/* Sidebar shell */
+section[data-testid="stSidebar"] {
+  background:
+    linear-gradient(180deg, #12403B 0%, var(--ink) 48%, #061A18 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+section[data-testid="stSidebar"] > div {
+  background: transparent !important;
+}
+
+section[data-testid="stSidebar"] .studymate-sidebar-brand {
+  font-family: var(--font-brand) !important;
+  font-size: 1.45rem !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  margin: 0.15rem 0 0.2rem 0 !important;
+  color: #F4F9F7 !important;
+}
+
+section[data-testid="stSidebar"] .studymate-sidebar-tag {
+  color: rgba(232, 240, 237, 0.7) !important;
+  font-size: 0.86rem !important;
+  margin: 0 0 1rem 0 !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stCaption"],
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] small,
+section[data-testid="stSidebar"] span {
+  color: rgba(244, 249, 247, 0.9) !important;
+}
+
+section[data-testid="stSidebar"] hr {
+  border-color: rgba(232, 240, 237, 0.16) !important;
+  margin: 0.9rem 0;
+}
+
+section[data-testid="stSidebar"] .stRadio > label {
+  display: none;
+}
+
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.2rem;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label:hover {
+  background: rgba(244, 249, 247, 0.08);
+  border-color: rgba(200, 150, 62, 0.4);
+  transform: translateX(2px);
+}
+
+section[data-testid="stSidebar"] .stRadio [role="radiogroup"] label:has(input:checked) {
+  background: rgba(200, 150, 62, 0.2);
+  border-color: rgba(200, 150, 62, 0.6);
+}
+
+/* Keep light Streamlit widgets readable on the dark sidebar */
+section[data-testid="stSidebar"] [data-testid="stAlert"],
+section[data-testid="stSidebar"] [data-testid="stAlert"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="notification"],
+section[data-testid="stSidebar"] [data-testid="stNotification"],
+section[data-testid="stSidebar"] .stAlert {
+  background: rgba(8, 28, 26, 0.82) !important;
+  background-color: rgba(8, 28, 26, 0.82) !important;
+  border: 1px solid rgba(200, 150, 62, 0.4) !important;
+  color: #F4F9F7 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] *,
+section[data-testid="stSidebar"] div[data-baseweb="notification"] *,
+section[data-testid="stSidebar"] [data-testid="stNotification"] *,
+section[data-testid="stSidebar"] .stAlert * {
+  color: #F4F9F7 !important;
+  background-color: transparent !important;
+}
+
+section[data-testid="stSidebar"] .studymate-sidebar-note {
+  margin: 0.55rem 0 0.25rem 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 150, 62, 0.4);
+  background: rgba(8, 28, 26, 0.55);
+  color: #F4F9F7 !important;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] .stCaption * {
+  color: rgba(232, 240, 237, 0.82) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] {
+  background: transparent;
+  border-radius: 12px;
+  padding: 0.15rem 0;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+  color: #E8F0ED !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px dashed rgba(232, 240, 237, 0.28) !important;
+  border-radius: 10px !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * {
+  color: #E8F0ED !important;
+  background: transparent !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCode"],
+section[data-testid="stSidebar"] .stCode,
+section[data-testid="stSidebar"] pre,
+section[data-testid="stSidebar"] code {
+  background: rgba(0, 0, 0, 0.38) !important;
+  color: #E8F0ED !important;
+  border: 1px solid rgba(232, 240, 237, 0.14) !important;
+  border-radius: 10px !important;
+}
+
+section[data-testid="stSidebar"] button {
+  background: rgba(244, 249, 247, 0.08) !important;
+  border: 1px solid rgba(200, 150, 62, 0.45) !important;
+  color: #F4F9F7 !important;
+  border-radius: 10px !important;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+section[data-testid="stSidebar"] button:hover {
+  background: rgba(200, 150, 62, 0.22) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-1px);
+}
+
+/* Hero — brand must outrank mode titles */
+.studymate-hero {
+  margin: 0.15rem 0 1.35rem 0;
+  padding: 0.1rem 0 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  animation: studymate-fade-in 0.7s ease-out both;
+}
+
+.studymate-brand,
+[data-testid="stMarkdownContainer"] .studymate-brand,
+.main [data-testid="stMarkdownContainer"] h1.studymate-brand {
+  font-family: var(--font-brand) !important;
+  font-size: clamp(2.75rem, 6.5vw, 3.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.05 !important;
+  margin: 0 0 0.65rem 0 !important;
+  padding: 0 !important;
+  color: var(--ink) !important;
+}
+
+.studymate-lede,
+[data-testid="stMarkdownContainer"] .studymate-lede {
+  font-family: var(--font-ui) !important;
+  font-size: 1.08rem !important;
+  line-height: 1.55 !important;
+  color: var(--muted) !important;
+  max-width: 36rem;
+  margin: 0 !important;
+}
+
+.studymate-mode,
+[data-testid="stMarkdownContainer"] .studymate-mode {
+  display: inline-block !important;
+  margin-top: 1.05rem !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-soft) !important;
+  border-bottom: 2px solid var(--accent) !important;
+  padding-bottom: 0.12rem !important;
+}
+
+/* Mode section titles — supporting, not competing with brand */
+.main h2 {
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.35rem !important;
+  font-size: 1.28rem !important;
+}
+
+.main [data-testid="stMarkdownContainer"] p {
+  color: var(--ink-soft);
+}
+
+/* Buttons */
+.stButton > button, .stFormSubmitButton > button {
+  font-family: var(--font-ui) !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease,
+    border-color 0.2s ease !important;
+}
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"],
+.stButton > button[data-testid="baseButton-primary"],
+button[kind="primary"] {
+  background: var(--ink) !important;
+  color: #F4F9F7 !important;
+  border-color: var(--ink) !important;
+  box-shadow: 0 8px 20px rgba(11, 46, 43, 0.18);
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover,
+button[kind="primary"]:hover {
+  background: var(--ink-soft) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(11, 46, 43, 0.22);
+}
+
+.stButton > button:active,
+.stFormSubmitButton > button:active,
+button[kind="primary"]:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Inputs */
+.stTextInput input, .stTextArea textarea, .stNumberInput input {
+  border-radius: 10px !important;
+  border-color: var(--line) !important;
+  background: rgba(244, 249, 247, 0.78) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stTextInput input:focus, .stTextArea textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+/* Chat contrast */
+[data-testid="stChatMessage"] {
+  background: rgba(244, 249, 247, 0.78) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  padding: 0.65rem 0.85rem !important;
+  margin-bottom: 0.55rem;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease;
+}
+
+[data-testid="stChatMessage"]:hover {
+  border-color: rgba(200, 150, 62, 0.4) !important;
+}
+
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p {
+  color: var(--ink) !important;
+}
+
+/* Main-area alerts */
+.main [data-testid="stAlert"] {
+  border-radius: 12px !important;
+  border: 1px solid var(--line) !important;
+  background: rgba(244, 249, 247, 0.88) !important;
+}
+
+[data-testid="stExpander"] {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: rgba(244, 249, 247, 0.5);
+}
+
+hr {
+  border-color: var(--line) !important;
+}
+
+@media (max-width: 768px) {
+  .main .block-container {
+    padding-top: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .studymate-brand,
+  [data-testid="stMarkdownContainer"] .studymate-brand,
+  .main [data-testid="stMarkdownContainer"] h1.studymate-brand {
+    font-size: 2.35rem !important;
+  }
+  .studymate-lede,
+  [data-testid="stMarkdownContainer"] .studymate-lede {
+    font-size: 0.98rem !important;
+  }
+}
+</style>
+"""
+
+
+def inject_styles() -> None:
+    st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
 
 def init_state() -> None:
     defaults = {
@@ -45,8 +425,11 @@ def init_state() -> None:
 
 def render_sidebar() -> str:
     with st.sidebar:
-        st.title("AI StudyMate")
-        st.caption("Local study assistant · LM Studio")
+        st.markdown(
+            '<p class="studymate-sidebar-brand">AI StudyMate</p>'
+            '<p class="studymate-sidebar-tag">Local study assistant · LM Studio</p>',
+            unsafe_allow_html=True,
+        )
 
         mode = st.radio(
             "Mode",
@@ -88,14 +471,25 @@ def render_sidebar() -> str:
                     st.session_state.retriever = None
                     st.error(f"Could not read this PDF: {exc}")
             else:
-                st.info(
-                    f"Using **{st.session_state.pdf_name}** "
-                    f"({len(st.session_state.chunks)} chunks)."
+                st.markdown(
+                    f'<div class="studymate-sidebar-note">Using '
+                    f"<strong>{st.session_state.pdf_name}</strong> "
+                    f"({len(st.session_state.chunks)} chunks).</div>",
+                    unsafe_allow_html=True,
                 )
         elif st.session_state.retriever is not None:
-            st.info(f"Using **{st.session_state.pdf_name}**.")
+            st.markdown(
+                f'<div class="studymate-sidebar-note">Using '
+                f"<strong>{st.session_state.pdf_name}</strong>.</div>",
+                unsafe_allow_html=True,
+            )
         else:
-            st.warning("Upload a text-based PDF to get started.")
+            st.markdown(
+                '<div class="studymate-sidebar-note">'
+                "Upload a text-based PDF to get started."
+                "</div>",
+                unsafe_allow_html=True,
+            )
 
         st.divider()
         st.subheader("LM Studio")
@@ -136,6 +530,23 @@ def show_sources(pages: list[int], retrieved) -> None:
 
 def handle_llm_error(exc: Exception) -> None:
     st.error(str(exc))
+
+
+def render_hero(mode: str) -> None:
+    st.markdown(
+        f"""
+        <div class="studymate-hero">
+          <h1 class="studymate-brand">AI StudyMate</h1>
+          <p class="studymate-lede">
+            Upload lecture PDFs, ask grounded questions, explain topics,
+            summarize chapters, and practice with quizzes — all through a
+            local LM Studio model.
+          </p>
+          <span class="studymate-mode">{mode}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def page_chat() -> None:
@@ -307,15 +718,10 @@ def page_quiz() -> None:
 
 
 def main() -> None:
+    inject_styles()
     init_state()
     mode = render_sidebar()
-
-    st.title("AI StudyMate")
-    st.markdown(
-        "Upload lecture PDFs, ask grounded questions, explain topics, "
-        "summarize chapters, and practice with MCQ quizzes — all via a "
-        "**local** LM Studio model (no paid external AI APIs)."
-    )
+    render_hero(mode)
 
     if mode == "Chat Q&A":
         page_chat()
