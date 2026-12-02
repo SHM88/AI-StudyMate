@@ -18,10 +18,12 @@ Inference runs through **LM Studio** on your machine (OpenAI-compatible API). No
 
 ```
 AI-StudyMate/
-  app.py              # Streamlit dashboard
+  app.py              # Streamlit UI (custom CSS + study modes)
   config.py           # LM Studio URL, model ID, chunk settings
   requirements.txt
   README.md
+  .streamlit/
+    config.toml       # Light theme colors (teal / paper / amber)
   modules/
     pdf_reader.py     # Extract + chunk PDF text
     retriever.py      # TF-IDF retrieval
@@ -64,7 +66,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open the URL Streamlit prints (usually `http://localhost:8501`).
+Streamlit should open a browser tab. If it does not, open **http://localhost:8501** yourself.
+
+If the page fails to load:
+
+1. Confirm the terminal still shows `You can now view your Streamlit app` (keep that process running).
+2. Try `http://127.0.0.1:8501` instead of `localhost`.
+3. Make sure you are on the branch you want (`git pull` / checkout), then re-run from the repo root with the venv activated.
+4. If the port is busy: `streamlit run app.py --server.port 8502`.
 
 Use **Check connection** in the sidebar to verify LM Studio. You can still upload PDFs and explore the UI if the server is offline.
 
